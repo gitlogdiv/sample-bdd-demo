@@ -1,9 +1,20 @@
 name: SpurQ Test
 
-"on":
+on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      run_token:
+        description: 'Run token for SpurQuality execution'
+        required: true
+        type: string
+      tags:
+        description: 'Test tags to run'
+        required: false
+        default: '@Smoke'
+        type: string
 
 jobs:
   test:
@@ -31,6 +42,7 @@ jobs:
         env:
           SPURQUALITY_EMAIL: ${{ secrets.SPURQUALITY_EMAIL }}
           SPURQUALITY_SECRET_KEY: ${{ secrets.SPURQUALITY_SECRET_KEY }}
+          RUN_TOKEN: ${{ inputs.run_token }}
         run: |
           node -e '
             const fs = require("fs");
@@ -38,24 +50,28 @@ jobs:
             const data = JSON.parse(fs.readFileSync(path, "utf8"));
             data.email = process.env.SPURQUALITY_EMAIL;
             data.userSecretKey = process.env.SPURQUALITY_SECRET_KEY;
+            if (process.env.RUN_TOKEN) {
+              data.runToken = process.env.RUN_TOKEN;
+            }
             fs.writeFileSync(path, JSON.stringify(data, null, 2));
           '
 
       - name: Run tests
         env:
           SPURQUALITY_ENABLED: 'true'
-        run: node src/config/runner.js --tags "@Smoke"
+          RUN_TOKEN: ${{ inputs.run_token }}
+        run: node src/config/runner.js --tags "${{ inputs.tags || '@Smoke' }}"
         continue-on-error: true
 
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: test-results-${{ github.run_number }}
           path: reports
+          if-no-files-found: warn
+          retention-days: 14
 
-
-# NOTE: SpurQuality push is ON. Before this workflow's first real run, add two repo secrets
-# (Settings -> Secrets and variables -> Actions): SPURQUALITY_EMAIL and SPURQUALITY_SECRET_KEY.
-# The committed config file's placeholder values are only overwritten in-memory on the runner --
-# your real secret is never written back into the repo.
+      - name: Clean up config file on self-hosted runner
+        if: always()
+        run: git checkout -- src/config/SpurQualityConfig.json
