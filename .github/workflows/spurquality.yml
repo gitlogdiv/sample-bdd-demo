@@ -55,13 +55,13 @@ jobs:
         continue-on-error: true
         
       - name: Verify cucumber-reports.json exists
-      if: always()
-      shell: bash
-      run: |
-            if [ -f "reports/cucumber-reports.json" ]; then
-              echo "✅ Found reports/cucumber-reports.json ($(wc -c < reports/cucumber-reports.json) bytes)"
-            else
-              echo "❌ reports/cucumber-reports.json was NOT created! Files in workspace:"
-              find . -maxdepth 3 -not -path '*/.*' -not -path './node_modules*'
-              exit 1
-            fi
+        if: always()
+        shell: bash
+        run: |
+              if [ -f "reports/cucumber-reports.json" ]; then
+                echo "✅ Found reports/cucumber-reports.json ($(wc -c < reports/cucumber-reports.json) bytes)"
+              else
+                echo "❌ reports/cucumber-reports.json was NOT created! Files in workspace:"
+                find . -maxdepth 3 -not -path '*/.*' -not -path './node_modules*'
+                exit 1
+              fi
