@@ -53,3 +53,15 @@ jobs:
           RUN_TOKEN: f9252bc239368604bea1898bfda8ebf119a43b8df3affbd62d9050de354fd456
         run: node src/config/runner.js --tags "${{ inputs.tags || '@DTSE-TC-333' }}"
         continue-on-error: true
+        
+      - name: Verify cucumber-reports.json exists
+      if: always()
+      shell: bash
+      run: |
+            if [ -f "reports/cucumber-reports.json" ]; then
+              echo "✅ Found reports/cucumber-reports.json ($(wc -c < reports/cucumber-reports.json) bytes)"
+            else
+              echo "❌ reports/cucumber-reports.json was NOT created! Files in workspace:"
+              find . -maxdepth 3 -not -path '*/.*' -not -path './node_modules*'
+              exit 1
+            fi
