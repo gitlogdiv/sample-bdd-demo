@@ -50,18 +50,39 @@ jobs:
         env:
           SPURQUALITY_ENABLED: 'true'
           HEADLESS: 'true'
-          RUN_TOKEN: f9252bc239368604bea1898bfda8ebf119a43b8df3affbd62d9050de354fd456
-        run: node src/config/runner.js --tags "${{ inputs.tags || '@DTSE-TC-333' }}"
+          RUN_TOKEN: ${{ inputs.run_token }}
+          EXECUTION_ID: ${{ inputs.execution_id }}
+          RUN_ID: ${{ inputs.run_id }}
+          API_URL: ${{ inputs.api_url }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: xvfb-run --auto-servernum node src/config/runner.js --tags "@DTSE-TC-333"
         continue-on-error: true
-        
-      - name: Verify cucumber-reports.json exists
+
+      - name: Upload results to SpurQuality if report exists
         if: always()
         shell: bash
+        env:
+          API_URL: ${{ inputs.api_url }}
+          RUN_ID: ${{ inputs.run_id }}
+          RUN_TOKEN: ${{ inputs.run_token }}
         run: |
-              if [ -f "reports/cucumber-reports.json" ]; then
-                echo "✅ Found reports/cucumber-reports.json ($(wc -c < reports/cucumber-reports.json) bytes)"
-              else
-                echo "❌ reports/cucumber-reports.json was NOT created! Files in workspace:"
-                find . -maxdepth 3 -not -path '*/.*' -not -path './node_modules*'
-                exit 1
-              fi
+          REPORT_FILE="reports/cucumber-report.json"
+
+          if [ ! -f "$REPORT_FILE" ]; then
+            echo "❌ $REPORT_FILE not found. Skipping upload."
+            ls -la reports/ 2>/dev/null || echo "reports/ directory does not exist"
+            exit 1
+          fi
+
+          echo "✅ Found $REPORT_FILE ($(wc -c < "$REPORT_FILE") bytes). Uploading..."
+
+          # Use full api_url if it already ends with /results, otherwise append /api/public/ci-runs/$RUN_ID/results
+          if [[ "$API_URL" == */results ]]; then
+            UPLOAD_URL="$API_URL"
+          else
+            UPLOAD_URL="${API_URL%/}/api/public/ci-runs/${RUN_ID}/results"
+          fi
+
+          curl --fail-with-body --location "$UPLOAD_URL" \
+            --header "Authorization: Bearer $RUN_TOKEN" \
+            --form "report=@\"$REPORT_FILE\""
