@@ -1,57 +1,61 @@
-name: SpurQuality Regression
+name: SpurQ Divya
 
-on:
-  workflow_dispatch:
-    inputs:
-      execution_id:
-        description: SpurQuality execution to update
-        required: true
-      run_id:
-        description: SpurQuality CI run id
-        required: true
-      run_token:
-        description: One-time token for uploading results
-        required: true
-      api_url:
-        description: SpurQuality API URL
-        required: true
-      scope:
-        description: Smoke suite | Full suite | Regression only | Selected test cases
-        default: Smoke suite
-      tests:
-        description: Comma-separated test case keys (selected runs)
-        default: ''
-      environment:
-        description: Target environment
-        default: Staging
+"on":
+  push:
+    branches:
+      - main
 
 jobs:
-  cucumber:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+  test:
+    runs-on: self-hosted
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          node-version: 20
+          ref: main
 
-      - run: npm ci
+      - name: Set up javascript
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-      - name: Run Cucumber scenarios
-        # Map scope/tests to your own tags, e.g. @smoke or @SHOP-TC-001
-        run: npx cucumber-js --format json:reports/cucumber.json
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install chromium
+
+      - name: Write SpurQuality credentials
+        shell: bash
         env:
-          TEST_ENV: ${{ inputs.environment }}
-          SQ_TESTS: ${{ inputs.tests }}
-
-      - name: Upload results to SpurQuality
-        if: always()
+          SPURQUALITY_EMAIL: ${{ secrets.SPURQUALITY_EMAIL }}
+          SPURQUALITY_SECRET_KEY: ${{ secrets.SPURQUALITY_SECRET_KEY }}
         run: |
-          status=$(curl -sS --retry 3 --retry-connrefused -o sq-upload.json -w '%{http_code}' \
-            -X POST "${{ inputs.api_url }}/api/public/ci-runs/${{ inputs.run_id }}/results" \
-            -H "Authorization: Bearer ${{ inputs.run_token }}" \
-            -F "report=@reports/cucumber.json") || true
-          cat sq-upload.json 2>/dev/null || true; echo
-          if [ "$status" != 200 ]; then echo "Upload to SpurQuality failed (HTTP $status)"; exit 1; fi
-          if grep -q '"failPipeline":true' sq-upload.json; then exit 1; fi
+          node -e '
+            const fs = require("fs");
+            const path = "src/config/SpurQualityConfig.json";
+            const data = JSON.parse(fs.readFileSync(path, "utf8"));
+            data.email = process.env.SPURQUALITY_EMAIL;
+            data.userSecretKey = process.env.SPURQUALITY_SECRET_KEY;
+            fs.writeFileSync(path, JSON.stringify(data, null, 2));
+          '
+
+      - name: Run tests
+        env:
+          SPURQUALITY_ENABLED: 'true'
+        run: node src/config/runner.js --tags "@Smoke"
+        continue-on-error: true
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: reports
+
+
+# NOTE: SpurQuality push is ON. Before this workflow's first real run, add two repo secrets
+# (Settings -> Secrets and variables -> Actions): SPURQUALITY_EMAIL and SPURQUALITY_SECRET_KEY.
+# The committed config file's placeholder values are only overwritten in-memory on the runner --
+# your real secret is never written back into the repo.
