@@ -49,7 +49,8 @@ jobs:
       - name: Run tests
         env:
           SPURQUALITY_ENABLED: 'true'
-          RUN_TOKEN: ${{ inputs.run_token }}
+          HEADLESS: 'true'
+          RUN_TOKEN: f9252bc239368604bea1898bfda8ebf119a43b8df3affbd62d9050de354fd456
         run: node src/config/runner.js --tags "${{ inputs.tags || '@Smoke' }}"
         continue-on-error: true
 

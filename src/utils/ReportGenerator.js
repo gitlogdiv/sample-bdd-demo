@@ -16,7 +16,7 @@ const path = require('path');
 const https = require('https');
 const FormData = require('form-data');
 
-const API_HOSTNAME = 'api-spurqlabs.spurquality.com';
+const API_HOSTNAME = 'api-staging.spurquality.com';
 const API_PATH     = '/api/public/framework-report/v2/execute';
 
 const CUCUMBER_JSON    = path.join(process.cwd(), 'reports', 'cucumber-report.json');

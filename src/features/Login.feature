@@ -7,7 +7,7 @@ Feature: Login Functionality
   Background:
     Given User navigates to Demoblaze application
 
-  @Smoke @ValidLogin
+  @Smoke @ValidLogin @DTSE-TC-333
   Scenario: Successful login with valid credentials
     When User clicks on "loginMenu" link
     And User enters "username" field value

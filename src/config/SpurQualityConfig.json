@@ -1,14 +1,14 @@
 {
-  "email": "rutuja.raut@spurqlabs.com",
-  "userName": "Rutuja Raut",
-  "projectName": "AI-Playground",
+  "email": "divya.t@spurqlabs.com",
+  "userName": "Tester3QA",
+  "projectName": "Analytics",
   "tool": "Spur Validator",
-  "organizationName": "SpurQLabs",
+  "organizationName": "staging",
   "designation": "SDET",
   "report": "PostExecution",
   "templateName": "Default Template",
-  "testExecutionAssignee": "Rutuja Raut",
-  "testCaseExecutedBy": "Rutuja Raut",
+  "testExecutionAssignee": "Tester3QA",
+  "testCaseExecutedBy": "Tester3QA",
   "testType": "cucumber",
-  "userSecretKey": "19bc9c95ea89d96308dcedd6a4bac3b34f4d7b35c04de7306d31bcf2a54908e5"
-}
+  "userSecretKey": "f9252bc239368604bea1898bfda8ebf119a43b8df3affbd62d9050de354fd456"
+ }
