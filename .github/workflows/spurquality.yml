@@ -58,7 +58,7 @@ jobs:
         run: |
           status=$(curl -sS --retry 3 --retry-connrefused -o sq-upload.json -w '%{http_code}' \
             -X POST "${{ inputs.api_url }}/api/public/ci-runs/${{ inputs.run_id }}/results" \
-            -H "Authorization: Bearer ${{ inputs.run_token }}" \
+            -H "Authorization: Bearer ${{ secrets.SPURQUALITY_SECRET_KEY}}" \
             -F "report=@reports/cucumber.json") || true
           cat sq-upload.json 2>/dev/null || true; echo
           if [ "$status" != 200 ]; then echo "Upload to SpurQuality failed (HTTP $status)"; exit 1; fi
