@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "scenarioName": "Automated - AIPL-TC-031: Verify user is not automatically logged in after successful sign up",
+      "testData": {
+        "signUpUsernameInput": "aipl_signup_user",
+        "signUpPasswordInput": "NewPass@123",
+        "signUpAlertMessage": "Sign up successful."
+      }
+    }
+  ]
+}

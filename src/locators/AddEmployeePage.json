@@ -1,0 +1,23 @@
+{
+  "adminUsername": "input[name=\"username\"]",
+  "adminPassword": "input[name=\"password\"]",
+  "adminLoginButton": "button[type=\"submit\"]",
+  "dashboard": ".oxd-topbar-header-breadcrumb",
+  "pimMenu": "a[href=\"/web/index.php/pim/viewPimModule\"]",
+  "employeeList": ".oxd-topbar-body-nav-tab:nth-child(2) a",
+  "employeeListTable": ".orangehrm-employee-list",
+  "addEmployee": ".oxd-topbar-body-nav-tab:nth-child(3) a",
+  "addEmployeeForm": ".orangehrm-card-container",
+  "firstName": "input[name=\"firstName\"]",
+  "middleName": "input[name=\"middleName\"]",
+  "lastName": "input[name=\"lastName\"]",
+  "employeeId": ".orangehrm-card-container input:not([name]):not([placeholder]):not([type])",
+  "createLoginDetails": ".oxd-switch-input",
+  "employeeUsername": "input[autocomplete=\"off\"]:not([type=\"password\"])",
+  "statusEnabled": "input[type=\"radio\"]:first-of-type",
+  "employeePassword": "input[type=\"password\"]:first-of-type",
+  "confirmPassword": "xpath=(//input[@type='password'])[2]",
+  "saveButton": "button.oxd-button--secondary.orangehrm-left-space",
+  "cancelButton": "button.oxd-button--ghost",
+  "successMessage": ".oxd-toast.oxd-toast--success"
+}

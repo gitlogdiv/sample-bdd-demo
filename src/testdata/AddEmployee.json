@@ -1,0 +1,24 @@
+{
+  "scenarios": [
+    {
+      "scenarioName": "E2E Add Employee with Login Credentials - Happy Path",
+      "testData": {
+        "adminUsername": "Admin",
+        "adminPassword": "admin123",
+        "firstName": "John",
+        "middleName": "M",
+        "lastName": "Doe",
+        "employeeUsername": "johndoe_test01",
+        "employeePassword": "Admin@1234",
+        "confirmPassword": "Admin@1234"
+      }
+    },
+    {
+      "scenarioName": "Verify Employee ID is Auto-Generated on Add Employee Form",
+      "testData": {
+        "adminUsername": "Admin",
+        "adminPassword": "admin123"
+      }
+    }
+  ]
+}

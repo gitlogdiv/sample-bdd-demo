@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"c:\\\\Repos\\\\Demoblaze-AI-Automation-Javascript-Framework\\\\docs\")",
+      "mcp__spurquality__create_manual_test_case",
+      "mcp__spurquality__get_test_cases_for_story",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_wait_for",
+      "mcp__spurquality-mcp__list_all_stories",
+      "mcp__spurquality-qa-agents__qa_analyze",
+      "mcp__Playwright__browser_snapshot",
+      "mcp__Playwright__browser_click",
+      "mcp__Playwright__browser_evaluate",
+      "mcp__Playwright__browser_fill_form",
+      "mcp__Playwright__browser_handle_dialog"
+    ],
+    "additionalDirectories": [
+      "c:\\Repos\\Demoblaze-AI-Automation-Javascript-Framework"
+    ]
+  },
+  "mcpServers": {
+    "SpurQuality-MCP": {
+      "url": "https://mcp.spurquality.com/mcp",
+      "type": "http",
+      "headers": {
+        "user-email": "sandeep.garud@spurqlabs.com",
+        "secret-key": "32817259487124b8635933c62ab7513214ad740370cc0429cf4348e1368b6784",
+        "organizationName": "SpurQLabs",
+        "userName": "Sandeep Garud",
+        "base-url": "https://api-spurqlabs.spurquality.com"
+      }
+    }
+  }
+}

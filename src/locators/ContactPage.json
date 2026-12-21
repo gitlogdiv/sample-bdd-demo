@@ -1,0 +1,10 @@
+{
+  "contactModal": "#exampleModal",
+  "contactModalTitle": "#exampleModal .modal-title",
+  "contactEmailInput": "#recipient-email",
+  "contactNameInput": "#recipient-name",
+  "contactMessageInput": "#message-text",
+  "contactModalCloseIcon": "#exampleModal .close",
+  "contactModalCloseButton": "#exampleModal .btn-secondary",
+  "contactModalSendButton": "#exampleModal .btn-primary"
+}

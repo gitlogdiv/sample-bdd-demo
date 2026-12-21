@@ -1,0 +1,10 @@
+{
+  "signUpNavLink": "#navbarExample li:has-text('Sign up') a",
+  "signUpModal": "#signInModal",
+  "signUpUsernameInput": "#sign-username",
+  "signUpPasswordInput": "#sign-password",
+  "signUpSubmitButton": "#signInModal button.btn-primary:has-text('Sign up')",
+  "signUpCloseButton": "#signInModal button.btn-secondary:has-text('Close')",
+  "navLoginLink": "#login2",
+  "navLoggedInUsername": "#nameofuser"
+}

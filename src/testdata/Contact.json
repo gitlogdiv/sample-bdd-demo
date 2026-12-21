@@ -1,0 +1,13 @@
+{
+  "scenarios": [
+    {
+      "scenarioName": "Verify accepting the confirmation alert automatically closes the modal",
+      "testData": {
+        "contactEmailInput": "test@example.com",
+        "contactNameInput": "John Doe",
+        "contactMessageInput": "Test inquiry message",
+        "contactConfirmation": "Thanks for the message!!"
+      }
+    }
+  ]
+}

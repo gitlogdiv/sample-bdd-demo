@@ -1,0 +1,35 @@
+{
+  "scenarios": [
+    {
+      "scenarioName": "Verify user can add products from three different categories to cart",
+      "testData": {
+        "productSamsungGalaxyS6": "Samsung galaxy s6",
+        "productMacBookPro": "MacBook Pro",
+        "productAsusFullHD": "ASUS Full HD",
+        "expectedCartRowCount": 3,
+        "expectedCartTotal": "1690",
+        "alertMessage": "Product added"
+      }
+    },
+    {
+      "scenarioName": "Verify user can delete a product from the cart",
+      "testData": {
+        "productSamsungGalaxyS6": "Samsung galaxy s6",
+        "alertMessage": "Product added"
+      }
+    },
+    {
+      "scenarioName": "Verify user can complete a purchase with valid order details",
+      "testData": {
+        "productSamsungGalaxyS6": "Samsung galaxy s6",
+        "alertMessage": "Product added",
+        "orderNameField": "John Doe",
+        "orderCountryField": "United States",
+        "orderCityField": "New York",
+        "orderCardField": "1234567890123456",
+        "orderMonthField": "January",
+        "orderYearField": "2025"
+      }
+    }
+  ]
+}
